@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{{ product['name'] }} — {{ app_name }}</title>
+  <style>
+    :root{
+      --bg:#000000;
+      --panel:#0e0e10;
+      --panel2:#151518;
+      --text:#f5f5f7;
+      --muted:#a1a1a6;
+      --border:rgba(255,255,255,0.10);
+      --hover:rgba(255,255,255,0.16);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      background:var(--bg);
+      color:var(--text);
+      font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+      letter-spacing:-0.2px;
+    }
+    .wrap{max-width:920px;margin:0 auto;padding:20px}
+    header{
+      position:sticky;top:0;
+      background:rgba(0,0,0,0.72);
+      backdrop-filter: blur(10px);
+      border-bottom:1px solid var(--border);
+      z-index:10;
+    }
+    .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .brand{
+      font-weight:700;
+      font-size:22px;
+      text-decoration:none;
+      color:var(--text);
+    }
+    .nav a{
+      color:var(--muted);
+      text-decoration:none;
+      font-size:14px;
+      padding:10px 12px;
+      border-radius:10px;
+      border:1px solid transparent;
+    }
+    .nav a:hover{color:var(--text);border-color:var(--border);background:rgba(255,255,255,0.04)}
+    h1{margin:18px 0 6px;font-size:28px}
+    .muted{color:var(--muted);line-height:1.5;margin:0 0 14px}
+    .price{font-weight:800;margin:10px 0 0}
+    .panel{
+      border:1px solid var(--border);
+      background:linear-gradient(180deg,var(--panel),var(--panel2));
+      border-radius:18px;
+      padding:16px;
+      margin-top:14px;
+    }
+    label{display:block;color:var(--muted);font-size:13px;margin-top:12px}
+    input, textarea, select{
+      width:100%;
+      margin-top:6px;
+      padding:10px 12px;
+      border-radius:12px;
+      border:1px solid var(--border);
+      background:#0b0b0d;
+      color:var(--text);
+      outline:none;
+    }
+    input:focus, textarea:focus, select:focus{border-color:var(--hover)}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    @media (max-width:720px){.row{grid-template-columns:1fr}}
+    button{
+      margin-top:16px;
+      width:100%;
+      padding:12px 14px;
+      border-radius:14px;
+      border:1px solid var(--border);
+      background:#1a1a1f;
+      color:var(--text);
+      font-weight:800;
+      cursor:pointer;
+    }
+    button:hover{border-color:var(--hover)}
+    .back{display:inline-block;margin-top:14px;color:var(--muted);text-decoration:none}
+    .back:hover{color:var(--text)}
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="wrap topbar">
+    <a class="brand" href="/">SR Design</a>
+    <nav class="nav">
+      <a href="/">Kollektion</a>
+      <a href="/admin/login">Admin</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>{{ product['name'] }}</h1>
+  <img
+    src="{{ url_for('static', filename='images/' ~ product['image']) }}"
+    alt="{{ product['name'] }}"
+    style="width:100%;max-width:420px;border-radius:18px;margin:14px 0;"
+  >
+  <p class="muted">{{ product['description'] }}</p>
+  <div class="price">{{ product['price'] }} €</div>
+
+  <div class="panel">
+    <h2 style="margin:0 0 8px;font-size:18px;">Sipariş Ver</h2>
+
+    <form method="post" action="/order">
+      <input type="hidden" name="product_id" value="{{ product['id'] }}">
+
+      <div class="row">
+        <div>
+          <label>Beden</label>
+          <select name="size" required>
+            <option>S</option><option>M</option><option>L</option><option>XL</option>
+          </select>
+        </div>
+        <div>
+          <label>Adet</label>
+          <input type="number" name="quantity" value="1" min="1" max="20" required />
+        </div>
+      </div>
+
+      <label>Ad Soyad</label>
+      <input name="customer_name" required />
+
+      <label>Telefon</label>
+      <input name="phone" required />
+
+      <label>Adres</label>
+      <textarea name="address" rows="3" required></textarea>
+
+      <label>Not (opsiyonel)</label>
+      <textarea name="note" rows="2"></textarea>
+
+      <button type="submit">Bestellung absenden</button>
+    </form>
+  </div>
+
+  <a class="back" href="/">← Zurück</a>
+</main>
+
+</body>
+</html>

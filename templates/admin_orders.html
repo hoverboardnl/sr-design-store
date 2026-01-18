@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Siparişler</title>
+</head>
+<body>
+
+<h1>Siparişler</h1>
+
+<hr>
+
+{% for o in orders %}
+    <p>
+        {{ o.created_at }} |
+        <b>{{ o.product_name }}</b> |
+        {{ o.size }} |
+        {{ o.quantity }} adet |
+        {{ o.customer_name }} |
+        {{ o.phone }}
+    </p>
+{% endfor %}
+
+<hr>
+
+<a href="/admin/logout">Çıkış Yap</a>
+
+</body>
+</html>
